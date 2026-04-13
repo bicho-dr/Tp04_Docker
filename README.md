@@ -13,3 +13,10 @@ IoT system using Docker + MQTT.
 ```bash
 docker network create iot-net
 docker run -d --name mqtt --network iot-net -p 1883:1883 eclipse-mosquitto
+
+## 🚀 New Feature: Docker Compose
+
+Now you can run the whole system with one command:
+
+```bash
+docker-compose up

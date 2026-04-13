@@ -1,10 +1,15 @@
 import paho.mqtt.client as mqtt
 import time
+import random
 
 client = mqtt.Client()
-client.connect("localhost", 1883)
+client.connect("mqtt", 1883)
 
 while True:
-    client.publish("sensor/data", "Temperature: 25C")
-    print("Sent data")
-    time.sleep(5)
+    temp = random.randint(20, 35)
+    msg = f"Temperature: {temp}°C"
+    
+    client.publish("sensor/data", msg)
+    print("Sent:", msg)
+    
+    time.sleep(3)

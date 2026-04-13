@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  mqtt:
+    image: eclipse-mosquitto
+    container_name: mqtt
+    ports:
+      - "1883:1883"
+    networks:
+      - iot-net
+
+  server:
+    image: python:3.9
+    container_name: server
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: python server.py
+    depends_on:
+      - mqtt
+    networks:
+      - iot-net
+    stdin_open: true
+    tty: true
+
+  sensor:
+    image: python:3.9
+    container_name: sensor
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: python sensor.py
+    depends_on:
+      - mqtt
+    networks:
+      - iot-net
+    stdin_open: true
+    tty: true
+
+networks:
+  iot-net:
